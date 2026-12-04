@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10231e"><title>OVERTIME | متابعة الأوفر تايم</title>
+<style>
+:root{--ink:#17231f;--muted:#718079;--green:#176447;--bg:#f2f6f3;--line:#e7eee9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;padding:14px;max-width:760px;margin:auto}.hero{background:linear-gradient(135deg,#10231e,#28654d);color:#fff;border-radius:22px;padding:22px;margin:0 0 14px}.hero h1{font-size:25px;margin:0 0 5px}.hero p{margin:0;color:#d8e8df;font-size:13px}.card{background:#fff;border-radius:17px;padding:16px;margin:0 0 13px;box-shadow:0 3px 14px #10231e09}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f7faf8;border:1px solid var(--line);border-radius:14px;padding:13px}.stat.total{grid-column:1/-1;background:#edf5f0}.stat small,.muted{color:var(--muted)}.num{font-size:24px;font-weight:800;color:var(--green);margin:5px 0}.money{font-size:16px;font-weight:750}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:13px;color:#52615a;display:block;margin:0 0 5px}input{width:100%;font:inherit;padding:12px;border:1px solid #d9e3dc;border-radius:12px;background:white;color:var(--ink);min-width:0}input:focus{outline:2px solid #a8cdb8;border-color:var(--green)}button{font:inherit;border:0;border-radius:12px;padding:11px 13px;background:var(--green);color:white;font-weight:700;cursor:pointer}.secondary{background:#eaf1ed;color:#20543e}.danger{background:#fff0ef;color:#963b35}.wide{grid-column:1/-1}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}.section-title{font-size:17px;margin:0 0 13px}.entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry strong{display:block}.entry small{color:var(--muted)}.entry .hours{text-align:left;white-space:nowrap;font-weight:800;color:var(--green)}.actions{display:flex;gap:6px;margin-top:7px}.actions button{font-size:12px;padding:6px 10px}.empty{text-align:center;color:var(--muted);padding:20px 5px}.foot{text-align:center;font-size:11px;color:#839088;padding:8px 0 18px}.hidden{display:none!important}.rate-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.rate-line input{max-width:150px}.pill{font-size:11px;background:#eaf3ed;color:#286047;border-radius:30px;padding:5px 9px}@media(max-width:390px){body{padding:10px}.num{font-size:21px}.card{padding:13px}}
+</style></head>
+<body>
+<header class="hero"><h1>⏱️ OVERTIME</h1><p>سجّل ساعاتك واعرف مستحقاتك اليومية والأسبوعية والشهرية بسهولة.</p></header>
+<section class="card">
+ <div class="rate-line"><div><h2 class="section-title" style="margin:0 0 3px">إعدادات الحساب</h2><small class="muted">حدد سعر ساعة الأوفر تايم بنفسك</small></div><span class="pill">درهم إماراتي</span></div>
+ <div class="grid" style="margin-top:12px"><div class="wide"><label for="rate">سعر الساعة (درهم)</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 25"></div></div>
+ <small id="rateStatus" class="muted">يتم حفظ السعر على هذا الجهاز.</small>
+</section>
+<section class="card"><h2 class="section-title">ملخص الساعات والمستحقات</h2>
+ <div class="stats">
+  <div class="stat"><small>هذا الأسبوع</small><div class="num" id="weekHours">0</div><small>ساعة</small><div class="money" id="weekMoney">0.00 د.إ</div></div>
+  <div class="stat"><small>هذا الشهر</small><div class="num" id="monthHours">0</div><small>ساعة</small><div class="money" id="monthMoney">0.00 د.إ</div></div>
+  <div class="stat total"><small>الإجمالي الكلي</small><div class="num" id="allHours">0</div><small>ساعة مسجلة</small><div class="money" id="allMoney">0.00 د.إ</div></div>
+ </div>
+</section>
+<section class="card"><h2 class="section-title" id="formTitle">إضافة ساعات جديدة</h2>
+ <form id="entryForm" class="grid">
+  <div><label for="date">التاريخ</label><input id="date" type="date" required></div>
+  <div><label for="hours">عدد الساعات</label><input id="hours" type="number" min="0.25" step="0.25" inputmode="decimal" placeholder="مثال: 2.5" required></div>
+  <div class="wide"><label for="note">ملاحظة (اختياري)</label><input id="note" maxlength="120" placeholder="مثلاً: شغل إضافي بالموقع"></div>
+  <button class="wide" id="saveBtn" type="submit">حفظ السجل</button><button class="wide secondary hidden" id="cancelBtn" type="button">إلغاء التعديل</button>
+ </form>
+</section>
+<section class="card"><h2 class="section-title">السجلات اليومية <span class="pill" id="recordCount">0 سجل</span></h2><div id="records" aria-live="polite"></div></section>
+<section class="card"><h2 class="section-title">النسخ الاحتياطي</h2><p class="muted" style="font-size:13px;margin-top:-5px">احتفظ بنسخة من سجلاتك أو صدّرها في ملف CSV لفتحها ببرنامج Excel.</p><div class="toolbar"><button class="secondary" id="backupBtn" type="button">تصدير نسخة JSON</button><button class="secondary" id="csvBtn" type="button">تصدير Excel (CSV)</button><button class="secondary" id="restoreBtn" type="button">استيراد نسخة</button><input id="restoreFile" class="hidden" type="file" accept="application/json,.json"></div>
+</section>
+<p class="foot">بياناتك محفوظة محلياً على هذا الجهاز. احتفظ بنسخة احتياطية عند تغيير الهاتف أو المتصفح.</p>
+<script>
+'use strict';
+const RECORDS_KEY='overtime_tracker_records_v1', RATE_KEY='overtime_tracker_hourly_rate_v1';
+const $=id=>document.getElementById(id);let records=loadRecords(),editing=null;
+function loadRecords(){try{const x=JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]');return Array.isArray(x)?x.filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Number(r.hours))):[]}catch{return []}}
+function save(){localStorage.setItem(RECORDS_KEY,JSON.stringify(records));render()}
+function todayISO(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function weekStart(s){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fmt(n){return Number(n||0).toLocaleString('ar-AE',{maximumFractionDigits:2})}
+function money(n){return Number(n||0).toLocaleString('ar-AE',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.إ'}
+function dateFmt(s){return new Date(s+'T12:00:00').toLocaleDateString('ar-AE',{weekday:'long',year:'numeric',month:'short',day:'numeric'})}
+function rate(){return Math.max(0,Number($('rate').value)||0)}
+function hoursSum(list){return list.reduce((t,r)=>t+Number(r.hours||0),0)}
+function render(){const now=todayISO(),wk=weekStart(now),mo=now.slice(0,7),rh=rate();const week=records.filter(r=>r.date>=wk&&r.date<=now),month=records.filter(r=>r.date.startsWith(mo)),all=records;
+ $('weekHours').textContent=fmt(hoursSum(week));$('monthHours').textContent=fmt(hoursSum(month));$('allHours').textContent=fmt(hoursSum(all));$('weekMoney').textContent=money(hoursSum(week)*rh);$('monthMoney').textContent=money(hoursSum(month)*rh);$('allMoney').textContent=money(hoursSum(all)*rh);
+ const list=$('records');$('recordCount').textContent=fmt(records.length)+' سجل';if(!records.length){list.innerHTML='<div class="empty">لسه مفيش ساعات مسجلة. أضف أول سجل من النموذج بالأعلى.</div>';return}
+ const sorted=[...records].sort((a,b)=>b.date.localeCompare(a.date));list.innerHTML=sorted.map(r=>`<article class="entry"><div><strong>${dateFmt(r.date)}</strong><small>${escapeHtml(r.note||'بدون ملاحظة')}</small><div class="actions"><button class="secondary" type="button" data-edit="${r.date}">تعديل</button><button class="danger" type="button" data-delete="${r.date}">حذف</button></div></div><div class="hours">${fmt(r.hours)} س<small style="display:block;color:#52615a">${money(Number(r.hours)*rh)}</small></div></article>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetForm(){editing=null;$('entryForm').reset();$('date').value=todayISO();$('date').disabled=false;$('formTitle').textContent='إضافة ساعات جديدة';$('saveBtn').textContent='حفظ السجل';$('cancelBtn').classList.add('hidden')}
+$('rate').value=localStorage.getItem(RATE_KEY)||'';$('rate').addEventListener('input',()=>{localStorage.setItem(RATE_KEY,String(rate()));render()});
+$('date').value=todayISO();
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const d=$('date').value,h=Number($('hours').value),n=$('note').value.trim();if(!d||!Number.isFinite(h)||h<=0){alert('أدخل التاريخ وعدد ساعات صحيحاً.');return}const index=records.findIndex(r=>r.date===d),item={date:d,hours:h,note:n};if(index>=0&&editing!==d&&!confirm('يوجد سجل لهذا اليوم. هل تريد استبداله؟'))return;if(index>=0)records[index]=item;else records.push(item);save();resetForm()});
+$('records').addEventListener('click',e=>{const eb=e.target.closest('[data-edit]'),db=e.target.closest('[data-delete]');if(eb){const d=eb.dataset.edit,r=records.find(x=>x.date===d);if(!r)return;editing=d;$('date').value=r.date;$('date').disabled=true;$('hours').value=r.hours;$('note').value=r.note||'';$('formTitle').textContent='تعديل سجل '+dateFmt(d);$('saveBtn').textContent='حفظ التعديلات';$('cancelBtn').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}else if(db){const d=db.dataset.delete;if(confirm('هل تريد حذف سجل '+dateFmt(d)+'؟')){records=records.filter(x=>x.date!==d);save();if(editing===d)resetForm()}}});
+$('cancelBtn').addEventListener('click',resetForm);
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+$('backupBtn').addEventListener('click',()=>download('overtime-backup-'+todayISO()+'.json',JSON.stringify({version:1,hourlyRate:rate(),records},null,2),'application/json'));
+$('csvBtn').addEventListener('click',()=>{const rows=[['التاريخ','الساعات','سعر الساعة (درهم)','المستحق (درهم)','ملاحظة'],...records.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>[r.date,r.hours,rate(),Number(r.hours)*rate(),r.note||''])];const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download('overtime-'+todayISO()+'.csv',csv,'text/csv;charset=utf-8')});
+$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming)||!incoming.every(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Number(r.hours))&&Number(r.hours)>0))throw Error('invalid');if(!confirm('سيتم استبدال السجلات الحالية بالنسخة المستوردة. هل تريد المتابعة؟'))return;records=incoming.map(r=>({date:r.date,hours:Number(r.hours),note:String(r.note||'')}));if(data.hourlyRate!==undefined){$('rate').value=Number(data.hourlyRate)||0;localStorage.setItem(RATE_KEY,$('rate').value)}save();alert('تم استيراد النسخة بنجاح.')}catch{alert('ملف النسخة غير صالح أو تالف.')}finally{e.target.value=''}});
+render();
+</script></body></html>
