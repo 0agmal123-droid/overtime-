@@ -41,7 +41,7 @@
 const RECORDS_KEY='overtime_tracker_records_v1', RATE_KEY='overtime_tracker_hourly_rate_v1';
 const $=id=>document.getElementById(id);let records=loadRecords(),editing=null;
 function loadRecords(){try{const x=JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]');return Array.isArray(x)?x.filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(Number(r.hours))):[]}catch{return []}}
-function save(){localStorage.setItem(RECORDS_KEY,JSON.stringify(records));render()}
+function save(){localStorage.setItem(RECORDS_KEY,JSON.stringify(records));render();if($('monthGrid'))renderMonthTable()}
 function todayISO(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function weekStart(s){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function fmt(n){return Number(n||0).toLocaleString('ar-AE',{maximumFractionDigits:2})}
@@ -56,7 +56,7 @@ function render(){const now=todayISO(),wk=weekStart(now),mo=now.slice(0,7),rh=ra
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function resetForm(){editing=null;$('entryForm').reset();$('date').value=todayISO();$('date').disabled=false;$('formTitle').textContent='إضافة ساعات جديدة';$('saveBtn').textContent='حفظ السجل';$('cancelBtn').classList.add('hidden')}
-$('rate').value=localStorage.getItem(RATE_KEY)||'';$('rate').addEventListener('input',()=>{localStorage.setItem(RATE_KEY,String(rate()));render()});
+$('rate').value=localStorage.getItem(RATE_KEY)||'';$('rate').addEventListener('input',()=>{localStorage.setItem(RATE_KEY,String(rate()));render();if($('monthGrid'))renderMonthTable()});
 $('date').value=todayISO();
 $('entryForm').addEventListener('submit',e=>{e.preventDefault();const d=$('date').value,h=Number($('hours').value),n=$('note').value.trim();if(!d||!Number.isFinite(h)||h<=0){alert('أدخل التاريخ وعدد ساعات صحيحاً.');return}const index=records.findIndex(r=>r.date===d),item={date:d,hours:h,note:n};if(index>=0&&editing!==d&&!confirm('يوجد سجل لهذا اليوم. هل تريد استبداله؟'))return;if(index>=0)records[index]=item;else records.push(item);save();resetForm()});
 $('records').addEventListener('click',e=>{const eb=e.target.closest('[data-edit]'),db=e.target.closest('[data-delete]');if(eb){const d=eb.dataset.edit,r=records.find(x=>x.date===d);if(!r)return;editing=d;$('date').value=r.date;$('date').disabled=true;$('hours').value=r.hours;$('note').value=r.note||'';$('formTitle').textContent='تعديل سجل '+dateFmt(d);$('saveBtn').textContent='حفظ التعديلات';$('cancelBtn').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}else if(db){const d=db.dataset.delete;if(confirm('هل تريد حذف سجل '+dateFmt(d)+'؟')){records=records.filter(x=>x.date!==d);save();if(editing===d)resetForm()}}});
